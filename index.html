@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RotoClick® Model System — Shop</title>
+<meta name="description" content="RotoClick Model System by Dentag Italia: plates, Key Lab, Key Clinic and RotoClick Studio. Online shop, manual and software.">
+<link rel="icon" href="img/favicon.png">
+<meta property="og:title" content="RotoClick® Model System">
+<meta property="og:image" content="https://rotoclick.store/img/a_hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0d0f;--mut:#676a70;--line:#e3e4e7;--bg:#ffffff;--soft:#f3f3f5;--stage:#cfd0d3;--acc:#1f5eff;--r:22px;--max:1240px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid rgba(0,0,0,.06)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.nav .logo img{height:30px;width:auto}
+.nav nav{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500}
+.nav nav a{text-decoration:none;color:#3a3c40}.nav nav a:hover{color:var(--ink)}
+.lang{display:flex;gap:2px;background:var(--soft);border-radius:99px;padding:3px}
+.lang button{font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;color:var(--mut)}
+.lang button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cartbtn{position:relative;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:99px;padding:9px 16px;font-size:14px;font-weight:600}
+.cartbtn .n{background:#fff;color:var(--ink);border-radius:99px;min-width:20px;height:20px;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.burger{display:none;width:40px;height:40px;border-radius:12px;background:var(--soft)}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);margin:4px auto}
+/* hero */
+.hero{background:linear-gradient(180deg,#c3c4c7 0%,#d4d5d8 60%,#d2d3d6 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px;min-height:min(86vh,760px)}
+.kick{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.hero .kick{color:#45474c}
+.hero h1{font-size:clamp(38px,5.6vw,74px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:18px 0 22px}
+.hero h1 span{color:#55585e;font-weight:700}
+.hero p{font-size:clamp(16px,1.4vw,19px);color:#2f3135;max-width:540px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:14px 24px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.light{background:rgba(255,255,255,.7);color:var(--ink)}
+.btn.line{border:1.5px solid currentColor}
+.btn.acc{background:var(--acc);color:#fff}
+.hero .pic{align-self:end;margin-right:-60px}
+.hero .pic img{width:100%;max-width:760px;margin-left:auto;mask-image:radial-gradient(ellipse 70% 70% at 50% 55%,#000 60%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 55%,#000 60%,transparent 100%)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.facts div{background:#fff;padding:30px 28px}
+.facts b{display:block;font-size:17px;margin-bottom:4px}
+.facts p{color:var(--mut);font-size:14.5px}
+/* sections */
+section{padding:110px 0}
+.head{max-width:760px;margin-bottom:54px}
+.head h2{font-size:clamp(32px,4vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:12px 0 18px}
+.head p{font-size:18px;color:var(--mut)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--soft);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .im{background:#eeeef0;aspect-ratio:1/1;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .im img{transform:scale(1.04)}
+.card .tx{padding:24px 26px 28px}
+.card h3{font-size:21px;letter-spacing:-.01em;margin-bottom:8px}
+.card p{color:var(--mut);font-size:15px}
+.conf{background:var(--soft)}
+.confimg{border-radius:var(--r);overflow:hidden;background:#d9dadd}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:22px}
+.chip{background:#fff;border-radius:16px;padding:18px 20px}
+.chip b{font-size:26px;letter-spacing:-.02em;display:block}
+.chip span{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.04em}
+.confnote{font-size:13px;color:var(--mut);margin-top:12px}
+.dig{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.big{background:var(--soft);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.big .im{aspect-ratio:4/3;overflow:hidden;background:#e4e5e7}.big .im img{width:100%;height:100%;object-fit:cover}
+.big .tx{padding:32px 34px 36px;display:flex;flex-direction:column;gap:12px;flex:1}
+.big h3{font-size:30px;letter-spacing:-.02em}
+.big p{color:#45474c}
+.big .b{font-size:14px;color:var(--mut);border-left:3px solid var(--acc);padding-left:12px}
+.big .lnk{margin-top:auto;padding-top:10px;font-weight:600;color:var(--acc);text-decoration:none}
+/* studio */
+.studio{background:#0b0c0f;color:#fff}
+.studio .kick{color:#8f939b}
+.studio .head p{color:#a8acb3}
+.st{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center}
+.shot{border-radius:16px;overflow:hidden;box-shadow:0 40px 120px rgba(31,94,255,.25),0 0 0 1px rgba(255,255,255,.08)}
+.shotcap{font-size:13px;color:#7e828a;margin-top:12px}
+.st ul{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:30px}
+.st li{padding-left:28px;position:relative;color:#c9ccd2;font-size:15.5px}
+.st li b{color:#fff}
+.st li:before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:4px;background:var(--acc)}
+.studio .btn.light{background:#fff}
+.studio .btn.line{color:#fff}
+/* articulators */
+.arts{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.art{border-radius:18px;overflow:hidden;background:var(--soft);position:relative}
+.art img{width:100%;aspect-ratio:1280/2132;object-fit:cover}
+.art span{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.9);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+.video{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.yt{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.yt .play{position:absolute;inset:0;display:grid;place-items:center}
+.yt .play i{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.yt .play i:after{content:"";border-left:20px solid var(--ink);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytcap{font-size:14px;color:var(--mut);margin-top:10px}
+/* shop */
+.shop{background:var(--soft)}
+.shophead{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:28px}
+.shophead .head{margin-bottom:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:#fff;border-radius:99px;padding:9px 16px;font-size:14px;font-weight:600;color:#45474c}
+.filters button.on{background:var(--ink);color:#fff}
+.prices{font-size:13px;color:var(--mut);margin-bottom:24px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.prod{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.prod:hover{box-shadow:0 18px 50px rgba(0,0,0,.08);transform:translateY(-2px)}
+.prod .im{aspect-ratio:1/1;background:#f4f4f5;cursor:pointer;overflow:hidden}
+.prod .im img{width:100%;height:100%;object-fit:cover}
+.noimg{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#ececee,#dcdde0)}
+.noimg img,.prod .im .noimg img{width:46%;height:auto;object-fit:contain;opacity:.45}
+.prod .tx{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.prod .code{font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.05em}
+.prod h3{font-size:16.5px;line-height:1.3;margin:4px 0 6px;cursor:pointer}
+.prod .sh{font-size:14px;color:var(--mut);margin-bottom:14px}
+.prod .row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.price small{display:block;font-size:12px;font-weight:500;color:var(--mut)}
+.addb{background:var(--ink);color:#fff;border-radius:99px;padding:10px 16px;font-size:14px;font-weight:600;white-space:nowrap}
+.addb.ok{background:#16a34a}
+/* support */
+.sup{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sup a.c{display:flex;flex-direction:column;gap:10px;background:var(--soft);border-radius:var(--r);padding:32px;text-decoration:none;min-height:240px;transition:background .2s}
+.sup a.c:hover{background:#ebebee}
+.sup h3{font-size:22px}
+.sup p{color:var(--mut);font-size:15px}
+.sup .go{margin-top:auto;font-weight:600;color:var(--acc)}
+footer{border-top:1px solid var(--line);padding:46px 0 60px;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer img{height:26px;margin-bottom:12px}
+footer a{text-decoration:none}
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(10,11,14,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:80}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:#fff;z-index:90;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:20px}
+.x{width:38px;height:38px;border-radius:50%;background:var(--soft);font-size:20px;line-height:1}
+.db{flex:1;overflow:auto;padding:10px 26px}
+.df{border-top:1px solid var(--line);padding:20px 26px 26px}
+.ci{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.ci img,.ci .noimg{width:72px;height:72px;border-radius:12px;object-fit:cover;background:var(--soft)}
+.ci b{font-size:14.5px;display:block;line-height:1.3}
+.ci small{color:var(--mut);font-size:12.5px}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;margin-top:6px}
+.step button{width:30px;height:30px;font-size:16px}
+.step span{min-width:26px;text-align:center;font-size:14px;font-weight:600}
+.ci .rm{font-size:12px;color:var(--mut);text-decoration:underline;margin-top:6px;display:block}
+.tot{display:flex;justify-content:space-between;font-size:17px;font-weight:700;margin-bottom:6px}
+.tnote{font-size:12.5px;color:var(--mut);margin-bottom:16px}
+.full{width:100%;justify-content:center}
+.empty{color:var(--mut);padding:40px 0;text-align:center}
+form .fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form label{display:block;font-size:12.5px;font-weight:600;color:#45474c;margin:12px 0 5px}
+form input,form textarea{width:100%;border:1px solid #d6d7db;border-radius:12px;padding:11px 13px;font:inherit;font-size:15px;background:#fff}
+form input:focus,form textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+form .chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut);margin-top:16px}
+form .chk input{width:18px;height:18px;margin-top:2px;flex:none}
+.err{color:#c62828;font-size:13px;margin-top:10px;min-height:18px}
+.summary{white-space:pre-wrap;font-size:12.5px;background:var(--soft);border-radius:12px;padding:14px;margin:14px 0;max-height:220px;overflow:auto;font-family:ui-monospace,Menlo,Consolas,monospace}
+/* modal */
+.modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:24px;pointer-events:none;opacity:0;transition:opacity .2s}
+.modal.on{opacity:1;pointer-events:auto}
+.mbox{background:#fff;border-radius:26px;width:min(1060px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.1fr 1fr;position:relative}
+.mbox .x{position:absolute;top:16px;right:16px;z-index:2}
+.gal{background:#f4f4f5;padding:20px}
+.gal .main{aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#eee}
+.gal .main img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.thumbs img{width:62px;height:62px;border-radius:10px;object-fit:cover;cursor:pointer;opacity:.6;border:2px solid transparent}
+.thumbs img.on{opacity:1;border-color:var(--ink)}
+.minfo{padding:40px 38px 36px;display:flex;flex-direction:column;gap:14px}
+.minfo h3{font-size:28px;letter-spacing:-.02em;line-height:1.15;padding-right:30px}
+.minfo .meta{font-size:13.5px;color:var(--mut)}
+.minfo .desc{font-size:14.5px;color:#3c3e43;white-space:pre-line}
+.minfo .desc a{color:var(--acc)}
+.buy{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.buy .price{font-size:26px;margin-right:auto}
+.buy .step{margin:0}
+.buy .step button{width:38px;height:38px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;transition:.25s;z-index:100}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:1000px){
+ .nav nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:8px 20px 16px;border-bottom:1px solid var(--line)}
+ .nav nav.open{display:flex}.nav nav a{padding:12px 0;font-size:16px}
+ .burger{display:block;margin-left:auto}
+ .hero .wrap{grid-template-columns:1fr;padding-top:50px;min-height:0}.hero .pic{margin:0 -40px}
+ .facts,.grid3,.dig,.st,.sup,.video{grid-template-columns:1fr}
+ .chips{grid-template-columns:repeat(3,1fr)}
+ .arts{grid-template-columns:repeat(5,62%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.art{scroll-snap-align:start}
+ .mbox{grid-template-columns:1fr}
+ section{padding:76px 0}
+}
+@media(max-width:560px){.wrap{padding:0 18px}.cartbtn .lbl{display:none}.lang button{padding:5px 8px}.chips{grid-template-columns:repeat(2,1fr)}form .fg{grid-template-columns:1fr}.minfo{padding:28px 22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="logo" href="#top"><img src="img/logo.png" alt="RotoClick model system"></a>
+ <nav id="menu">
+  <a href="#sistema" data-t="nav_system"></a><a href="#digitale" data-t="nav_digital"></a><a href="#studio" data-t="nav_studio"></a><a href="#shop" data-t="nav_shop"></a><a href="https://amplatzlukas.com/rotoclick" target="_blank" rel="noopener" data-t="nav_manual"></a>
+ </nav>
+ <div class="lang"><button data-l="it">IT</button><button data-l="de">DE</button><button data-l="en">EN</button></div>
+ <button class="cartbtn" onclick="openCart()" aria-label="Cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="lbl" data-t="cart"></span><span class="n" id="cn">0</span></button>
+ <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+ <div class="reveal">
+  <div class="kick" data-t="hero_kicker"></div>
+  <h1 data-t="hero_h"></h1>
+  <p data-t="hero_p"></p>
+  <div class="cta"><a class="btn dark" href="#shop" data-t="hero_shop"></a><a class="btn light" href="https://rotoclick.studio" target="_blank" rel="noopener" data-t="hero_studio"></a></div>
+ </div>
+ <div class="pic"><img src="img/a_hero.jpg" alt="RotoClick 2U1L"></div>
+</div></div>
+<div class="facts">
+ <div><b data-t="f1_h"></b><p data-t="f1_p"></p></div>
+ <div><b data-t="f2_h"></b><p data-t="f2_p"></p></div>
+ <div><b data-t="f3_h"></b><p data-t="f3_p"></p></div>
+</div>
+
+<section id="sistema"><div class="wrap">
+ <div class="head reveal"><div class="kick" data-t="sys_k"></div><h2 data-t="sys_h"></h2><p data-t="sys_p"></p></div>
+ <div class="grid3">
+  <div class="card reveal"><div class="im"><img src="img/p_ro-0100_basisplatte_00_verpackung.jpg" alt="" loading="lazy"></div><div class="tx"><h3 data-t="c1_h"></h3><p data-t="c1_p"></p></div></div>
+  <div class="card reveal"><div class="im"><img src="img/a_heroplatten.jpg" alt="" loading="lazy"></div><div class="tx"><h3 data-t="c2_h"></h3><p data-t="c2_p"></p></div></div>
+  <div class="card reveal"><div class="im"><img src="img/p_ro-0300_konterplatte_01_3-4_vorne.jpg" alt="" loading="lazy"></div><div class="tx"><h3 data-t="c3_h"></h3><p data-t="c3_p"></p></div></div>
+ </div>
+</div></section>
+
+<section class="conf"><div class="wrap">
+ <div class="head reveal"><div class="kick" data-t="conf_k"></div><h2 data-t="conf_h"></h2><p data-t="conf_p"></p></div>
+ <div class="confimg reveal"><img src="img/a_conf.jpg" alt="1U1L 1U2L 2U1L 2U2L" loading="lazy"></div>
+ <div class="chips reveal">
+  <div class="chip"><span>1U1L</span><b>46 mm</b></div><div class="chip"><span>1U2L</span><b>36 mm</b></div><div class="chip"><span>2U1L</span><b>36 mm</b></div><div class="chip"><span>2U2L</span><b>26 mm</b></div><div class="chip"><span>XL</span><b>60 mm</b></div>
+ </div>
+ <p class="confnote" data-t="conf_note"></p>
+</div></section>
+
+<section id="digitale"><div class="wrap">
+ <div class="head reveal"><div class="kick" data-t="dig_k"></div><h2 data-t="dig_h"></h2></div>
+ <div class="dig">
+  <div class="big reveal"><div class="im"><img src="img/p_ro-0650_keylab_kit_standard.jpg" alt="Key Lab" loading="lazy"></div><div class="tx"><h3 data-t="kl_h"></h3><p data-t="kl_p"></p><p class="b" data-t="kl_b"></p><a class="lnk" href="#shop" onclick="setCat('keylab')"><span data-t="shop_this"></span> →</a></div></div>
+  <div class="big reveal"><div class="im"><img src="img/p_ro-0750_keyclinic_kit.jpg" alt="Key Clinic" loading="lazy"></div><div class="tx"><h3 data-t="kc_h"></h3><p data-t="kc_p"></p><p class="b" data-t="kc_b"></p><a class="lnk" href="#shop" onclick="setCat('keyclinic')"><span data-t="shop_this"></span> →</a></div></div>
+ </div>
+</div></section>
+
+<section id="studio" class="studio"><div class="wrap">
+ <div class="head reveal"><div class="kick" data-t="st_k"></div><h2 data-t="st_h"></h2><p data-t="st_p"></p></div>
+ <div class="st">
+  <div class="reveal"><div class="shot"><img id="shot" src="img/s_it.jpg" alt="RotoClick Studio" loading="lazy"></div><p class="shotcap" data-t="st_cap"></p></div>
+  <div class="reveal">
+   <ul><li data-t="st_l1"></li><li data-t="st_l2"></li><li data-t="st_l3"></li><li data-t="st_l4"></li><li data-t="st_l5"></li><li data-t="st_l6"></li></ul>
+   <div class="cta"><a class="btn acc" href="https://rotoclick.studio" target="_blank" rel="noopener" data-t="st_open"></a><a class="btn line" href="https://amplatzlukas.com/rotoclick" target="_blank" rel="noopener" data-t="st_man"></a></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="articolatori"><div class="wrap">
+ <div class="head reveal"><div class="kick" data-t="ar_k"></div><h2 data-t="ar_h"></h2><p data-t="ar_p"></p></div>
+ <div class="arts">
+  <div class="art"><img src="img/a_artex.jpg" alt="ARTEX" loading="lazy"><span>ARTEX</span></div>
+  <div class="art"><img src="img/a_kavo.jpg" alt="KaVo PROTAR 7" loading="lazy"><span>KaVo PROTAR 7</span></div>
+  <div class="art"><img src="img/a_stratos.jpg" alt="Ivoclar Stratos" loading="lazy"><span>Ivoclar Stratos</span></div>
+  <div class="art"><img src="img/a_sam.jpg" alt="SAM SE" loading="lazy"><span>SAM SE</span></div>
+  <div class="art"><img src="img/a_labomate.jpg" alt="LaboMate" loading="lazy"><span>LaboMate</span></div>
+ </div>
+ <div class="video">
+  <div><div class="yt" data-id="LOvh1ev5WIg"><img src="https://i.ytimg.com/vi/LOvh1ev5WIg/hqdefault.jpg" alt="" loading="lazy"><div class="play"><i></i></div></div><p class="ytcap" data-t="ar_video"></p></div>
+  <div><div class="yt" data-id="RTC_HNUeHP4"><img src="https://i.ytimg.com/vi/RTC_HNUeHP4/hqdefault.jpg" alt="" loading="lazy"><div class="play"><i></i></div></div><p class="ytcap">RotoClick ARTEX — 1U1L · 1U2L · 2U1L · 2U2L</p></div>
+ </div>
+</div></section>
+
+<section id="shop" class="shop"><div class="wrap">
+ <div class="shophead">
+  <div class="head"><div class="kick" data-t="shop_k"></div><h2 data-t="shop_h"></h2><p data-t="shop_p"></p></div>
+  <div class="filters" id="filters"></div>
+ </div>
+ <p class="prices" data-t="shop_prices"></p>
+ <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<section id="supporto"><div class="wrap">
+ <div class="head reveal"><div class="kick" data-t="man_k"></div><h2 data-t="man_h"></h2></div>
+ <div class="sup">
+  <a class="c reveal" href="https://amplatzlukas.com/rotoclick" target="_blank" rel="noopener"><h3 data-t="m1_h"></h3><p data-t="m1_p"></p><span class="go"><span data-t="m1_a"></span> →</span></a>
+  <a class="c reveal" href="https://rotoclick.studio" target="_blank" rel="noopener"><h3 data-t="m2_h"></h3><p data-t="m2_p"></p><span class="go"><span data-t="m2_a"></span> →</span></a>
+  <a class="c reveal" href="mailto:info@dentag-italia.com"><h3 data-t="m3_h"></h3><p data-t="m3_p"></p><p>Via L. Negrelli 4 · 39100 Bolzano (BZ)<br>+39 0471 256 233 · info@dentag-italia.com</p><span class="go"><span data-t="m3_a"></span> →</span></a>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div><img src="img/logo.png" alt="RotoClick"><p data-t="foot_p"></p></div>
+ <div>Dentag Italia S.r.l.<br>Via L. Negrelli 4 · 39100 Bolzano (BZ) · Italia<br><a href="tel:+390471256233">+39 0471 256 233</a> · <a href="mailto:info@dentag-italia.com">info@dentag-italia.com</a> · <a href="https://www.dentag-italia.com" target="_blank" rel="noopener">www.dentag-italia.com</a></div>
+</div></footer>
+
+<div class="ov" id="ov" onclick="closeAll()"></div>
+<aside class="drawer" id="drawer" aria-label="Cart"></aside>
+<div class="modal" id="modal" onclick="if(event.target===this)closeAll()"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="i18n.js"></script>
+<script src="products.js"></script>
+<script>
+/* ===== Configurazione ===== */
+const ORDER_EMAIL='info@dentag-italia.com';
+const ORDER_ENDPOINT=''; // opzionale: URL (es. Apps Script / Formspree) che riceve l'ordine in POST JSON. Vuoto = invio via e-mail.
+
+let lang='it', cat='all', cart={}, view='cart';
+const $=s=>document.querySelector(s);
+const t=k=>(T[lang]&&T[lang][k])||T.it[k]||k;
+const P=Object.fromEntries(PRODUCTS.map(p=>[p.code,p]));
+const LOC={it:'it-IT',de:'de-DE',en:'en-IE'};
+const eur=v=>new Intl.NumberFormat(LOC[lang],{style:'currency',currency:'EUR'}).format(v);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const linkify=s=>esc(s).replace(/https?:\/\/[^\s)]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//,'')}</a>`);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+function imgOf(p,cls=''){return p.img.length?`<img src="${p.img[0]}" alt="${esc(p.name[lang])}" loading="lazy" class="${cls}">`:`<div class="noimg ${cls}"><img src="img/logo.png" alt=""></div>`}
+function packTxt(p){return `${p.qty} ${t('pcs')}`}
+
+function setLang(l){
+ lang=T[l]?l:'it'; document.documentElement.lang=lang; store.set('rc_lang',lang);
+ document.querySelectorAll('[data-t]').forEach(el=>el.innerHTML=t(el.dataset.t));
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ $('#shot').src='img/s_'+lang+'.jpg';
+ renderFilters(); renderGrid(); renderCart();
+ if($('#modal').classList.contains('on')&&$('#mbox').dataset.code) openProd($('#mbox').dataset.code);
+}
+function renderFilters(){
+ const cats=['all','keylab','keyclinic','plates','names'];
+ $('#filters').innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="setCat('${c}')">${t('cat_'+c)}</button>`).join('');
+}
+function setCat(c){cat=c;renderFilters();renderGrid()}
+function renderGrid(){
+ $('#pgrid').innerHTML=PRODUCTS.filter(p=>cat==='all'||p.cat===cat).map(p=>`
+ <article class="prod">
+  <div class="im" onclick="openProd('${p.code}')">${imgOf(p)}</div>
+  <div class="tx"><span class="code">${p.code}</span><h3 onclick="openProd('${p.code}')">${esc(p.name[lang])}</h3><p class="sh">${esc(p.short[lang])}</p>
+  <div class="row"><div class="price">${eur(p.price)}<small>${t('pack')}: ${packTxt(p)}</small></div><button class="addb" onclick="add('${p.code}',1,this)">${t('add')}</button></div></div>
+ </article>`).join('');
+}
+function openProd(code,idx=0){
+ const p=P[code]; const m=$('#mbox'); m.dataset.code=code;
+ const imgs=p.img;
+ const man=(p.cat==='keylab'||p.cat==='keyclinic')?`<a class="btn line" style="align-self:flex-start;padding:10px 18px;font-size:14px" href="https://amplatzlukas.com/rotoclick" target="_blank" rel="noopener">${t('more_manual')} →</a>`:'';
+ m.innerHTML=`<button class="x" onclick="closeAll()" aria-label="${t('close')}">×</button>
+ <div class="gal"><div class="main">${imgs.length?`<img id="mainimg" src="${imgs[idx]}" alt="">`:imgOf(p)}</div>
+  ${imgs.length>1?`<div class="thumbs">${imgs.map((s,i)=>`<img src="${s}" class="${i===idx?'on':''}" onclick="swapImg(this,'${s}')" alt="">`).join('')}</div>`:''}</div>
+ <div class="minfo"><span class="code" style="font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.05em">${p.code}</span><h3>${esc(p.name[lang])}</h3>
+  <div class="meta">${t('pack')}: ${packTxt(p)}</div>
+  <div class="buy"><div class="price">${eur(p.price)}</div><div class="step"><button onclick="mq(-1)">−</button><span id="mq">1</span><button onclick="mq(1)">+</button></div><button class="addb" style="padding:12px 20px" onclick="add('${p.code}',+$('#mq').textContent,this)">${t('add')}</button></div>
+  <div class="desc">${linkify(p.desc[lang])}</div>${man}</div>`;
+ $('#modal').classList.add('on'); $('#ov').classList.add('on'); document.body.style.overflow='hidden';
+}
+function swapImg(el,s){$('#mainimg').src=s;el.parentNode.querySelectorAll('img').forEach(i=>i.classList.remove('on'));el.classList.add('on')}
+function mq(d){const e=$('#mq');e.textContent=Math.max(1,+e.textContent+d)}
+function add(code,n,btn){
+ cart[code]=(cart[code]||0)+n; save(); renderCart();
+ if(btn){const o=btn.textContent;btn.textContent='✓ '+t('added');btn.classList.add('ok');setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok')},1300)}
+ toast('✓ '+P[code].name[lang]);
+}
+function setQty(code,n){if(n<=0)delete cart[code];else cart[code]=n;save();renderCart()}
+function save(){store.set('rc_cart',cart);const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cn').textContent=n}
+function total(){return Object.entries(cart).reduce((s,[c,n])=>s+P[c].price*n,0)}
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
+function openCart(){view='cart';renderCart();$('#drawer').classList.add('on');$('#ov').classList.add('on');document.body.style.overflow='hidden'}
+function closeAll(){$('#drawer').classList.remove('on');$('#modal').classList.remove('on');$('#ov').classList.remove('on');document.body.style.overflow='';delete $('#mbox').dataset.code}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+let form=store.get('rc_form')||{}; let lastOrder='';
+function renderCart(){
+ const d=$('#drawer'); const items=Object.entries(cart).filter(([c])=>P[c]);
+ if(view==='cart'){
+  d.innerHTML=`<div class="dh"><h3>${t('cart_h')}</h3><button class="x" onclick="closeAll()">×</button></div>
+  <div class="db">${items.length?items.map(([c,n])=>{const p=P[c];return `<div class="ci">${imgOf(p)}<div><b>${esc(p.name[lang])}</b><small>${c} · ${packTxt(p)} · ${eur(p.price)}</small><br><div class="step"><button onclick="setQty('${c}',${n-1})">−</button><span>${n}</span><button onclick="setQty('${c}',${n+1})">+</button></div></div><div style="text-align:right"><b>${eur(p.price*n)}</b><button class="rm" onclick="setQty('${c}',0)">${t('remove')}</button></div></div>`}).join(''):`<p class="empty">${t('cart_empty')}</p>`}</div>
+  ${items.length?`<div class="df"><div class="tot"><span>${t('subtotal')}</span><span>${eur(total())}</span></div><p class="tnote">${t('shop_prices')}</p><button class="btn dark full" onclick="view='form';renderCart()">${t('to_checkout')} →</button></div>`:''}`;
+ } else if(view==='form'){
+  const f=(k,req,type='text',full)=>`<div style="${full?'grid-column:1/-1':''}"><label>${t('f_'+k)}${req?' *':''}</label><input name="${k}" type="${type}" ${req?'required':''} value="${esc(form[k]||'')}" autocomplete="${({company:'organization',name:'name',email:'email',phone:'tel',address:'street-address',zip:'postal-code',city:'address-level2',country:'country-name'})[k]||'off'}"></div>`;
+  d.innerHTML=`<div class="dh"><button class="x" onclick="view='cart';renderCart()" aria-label="${t('back')}">←</button><h3>${t('checkout_h')}</h3><button class="x" onclick="closeAll()">×</button></div>
+  <div class="db"><p style="color:var(--mut);font-size:14px;margin-top:10px">${t('checkout_p')}</p>
+  <form id="of" onsubmit="return submitOrder(event)"><div class="fg">${f('company',1,'text',1)}${f('name',1)}${f('email',1,'email')}${f('phone',0,'tel')}${f('vat',0)}${f('address',1,'text',1)}${f('zip',1)}${f('city',1)}${f('country',1,'text',1)}</div>
+  <label>${t('f_notes')}</label><textarea name="notes" rows="3">${esc(form.notes||'')}</textarea>
+  <label class="chk"><input type="checkbox" name="privacy" required><span>${t('f_privacy')}</span></label><div class="err" id="err"></div>
+  <div class="tot" style="margin-top:8px"><span>${t('subtotal')}</span><span>${eur(total())}</span></div>
+  <button class="btn dark full" type="submit">${t('send')}</button></form></div>`;
+  d.querySelectorAll('#of input,#of textarea').forEach(i=>i.addEventListener('input',()=>{if(i.name!=='privacy'){form[i.name]=i.value;store.set('rc_form',form)}}));
+ } else {
+  d.innerHTML=`<div class="dh"><h3>${t('done_h')}</h3><button class="x" onclick="closeAll()">×</button></div>
+  <div class="db"><p style="margin-top:14px">${view==='sent'?t('done_ok'):`${t('done_mail')} <a href="mailto:${ORDER_EMAIL}"><b>${ORDER_EMAIL}</b></a>.`}</p>
+  <div class="summary" id="sum">${esc(lastOrder)}</div>
+  <div style="display:flex;gap:10px"><button class="btn line" onclick="copyOrder(this)">${t('copy')}</button><button class="btn dark" onclick="closeAll()">${t('close')}</button></div></div>`;
+ }
+}
+function orderText(no){
+ const L=[]; L.push(t('mail_hello'),'');
+ Object.entries(cart).forEach(([c,n])=>{const p=P[c];L.push(`${n} × ${c} — ${p.name[lang]} (${packTxt(p)}) — ${eur(p.price)} = ${eur(p.price*n)}`)});
+ L.push('',`${t('mail_total')}: ${eur(total())}`,'');
+ const k=['company','name','email','phone','vat','address','zip','city','country','notes'];
+ k.forEach(x=>{if(form[x])L.push(`${t('f_'+x)}: ${form[x]}`)});
+ L.push('',`${t('order')}: ${no}`,'',t('mail_bye'),form.name||'');
+ return L.join('\n');
+}
+async function submitOrder(e){
+ e.preventDefault(); const fd=new FormData(e.target);
+ for(const [k,v] of fd.entries()) if(k!=='privacy') form[k]=String(v).trim();
+ store.set('rc_form',form);
+ if(!e.target.checkValidity()){ $('#err').textContent=t('required'); return false }
+ const d=new Date(), no='RC-'+d.toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+ lastOrder=orderText(no);
+ const subj=`${t('mail_subject')} ${no} — ${form.company}`;
+ if(ORDER_ENDPOINT){
+  try{
+   const r=await fetch(ORDER_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({order:no,lang,subject:subj,text:lastOrder,customer:form,items:Object.entries(cart).map(([c,n])=>({code:c,qty:n,price:P[c].price})),total:total()})});
+   if(r.ok){view='sent';cart={};save();renderCart();return false}
+  }catch(err){}
+ }
+ location.href=`mailto:${ORDER_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(lastOrder)}`;
+ view='mail'; renderCart(); return false;
+}
+function copyOrder(b){const done=()=>{b.textContent='✓ '+t('copied')};if(navigator.clipboard)navigator.clipboard.writeText(lastOrder).then(done,()=>{});else{const r=document.createRange();r.selectNode($('#sum'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy');done()}}
+
+/* youtube facade */
+document.querySelectorAll('.yt').forEach(y=>y.addEventListener('click',()=>{y.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`},{once:true}));
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>$('#menu').classList.remove('open')));
+
+cart=store.get('rc_cart')||{}; Object.keys(cart).forEach(c=>{if(!P[c])delete cart[c]});
+const qs=new URLSearchParams(location.search).get('lang');
+const nav=(navigator.language||'it').slice(0,2);
+setLang(qs||store.get('rc_lang')||(T[nav]?nav:'en')); save();
+</script>
+</body>
+</html>
