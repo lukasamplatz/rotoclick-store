@@ -7,7 +7,7 @@
 <meta name="description" content="RotoClick Model System by Dentag Italia: plates, Key Lab, Key Clinic and RotoClick Studio. Online shop, manual and software.">
 <link rel="icon" href="img/favicon.png">
 <meta property="og:title" content="RotoClick® Model System">
-<meta property="og:image" content="https://rotoclick.store/img/a_hero.jpg">
+<meta property="og:image" content="https://rotoclick.store/img/h_1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -49,6 +49,12 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdro
 .btn.acc{background:var(--acc);color:#fff}
 .hero .pic{align-self:end;margin-right:-60px}
 .hero .pic img{width:100%;max-width:760px;margin-left:auto;mask-image:radial-gradient(ellipse 70% 70% at 50% 55%,#000 60%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 55%,#000 60%,transparent 100%)}
+.kbs{position:relative;width:100%;max-width:760px;aspect-ratio:1/1;margin-left:auto;overflow:hidden;mask-image:radial-gradient(closest-side at 50% 52%,#000 62%,transparent 100%);-webkit-mask-image:radial-gradient(closest-side at 50% 52%,#000 62%,transparent 100%)}
+.kbs i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease}
+.kbs i.on{opacity:1;animation:kbA 9s linear forwards}.kbs i.on.alt{animation-name:kbB}
+@keyframes kbA{0%{transform:scale(1.03) translate(0,0)}100%{transform:scale(1.14) translate(-1.6%,-1%)}}
+@keyframes kbB{0%{transform:scale(1.14) translate(1.4%,.8%)}100%{transform:scale(1.03) translate(0,0)}}
+@media(prefers-reduced-motion:reduce){.kbs i.on{animation:none}}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
 .facts div{background:#fff;padding:30px 28px}
 .facts b{display:block;font-size:17px;margin-bottom:4px}
@@ -87,6 +93,12 @@ section{padding:110px 0}
 .studio .head p{color:#a8acb3}
 .st{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center}
 .shot{border-radius:16px;overflow:hidden;box-shadow:0 40px 120px rgba(31,94,255,.25),0 0 0 1px rgba(255,255,255,.08)}
+.sl{position:relative;aspect-ratio:1800/873;background:#111}
+.trk{display:flex;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.trk img{flex:0 0 100%;width:100%;height:100%;object-fit:cover}
+.sa{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.9);color:#000;font-size:26px;line-height:1;opacity:0;transition:opacity .2s}
+.sl:hover .sa{opacity:1}.sa.l{left:12px}.sa.r{right:12px}
+.sdots{display:flex;gap:6px;margin-top:14px}.sdots button{width:8px;height:8px;border-radius:99px;background:#3a3d44;transition:all .3s}.sdots button.on{width:24px;background:var(--acc)}
 .shotcap{font-size:13px;color:#7e828a;margin-top:12px}
 .st ul{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:30px}
 .st li{padding-left:28px;position:relative;color:#c9ccd2;font-size:15.5px}
@@ -229,7 +241,7 @@ form .chk input{width:18px;height:18px;margin-top:2px;flex:none}
   <p data-t="hero_p"></p>
   <div class="cta"><a class="btn dark" href="#shop" data-t="hero_shop"></a><a class="btn light" href="https://rotoclick.studio" target="_blank" rel="noopener" data-t="hero_studio"></a></div>
  </div>
- <div class="pic"><img src="img/a_hero.jpg" alt="RotoClick 2U1L"></div>
+ <div class="pic"><div class="kbs" id="kbs"><i style="background-image:url(img/h_1.jpg)" class=on></i><i style="background-image:url(img/h_2.jpg)"></i><i style="background-image:url(img/h_3.jpg)"></i><i style="background-image:url(img/h_4.jpg)"></i><i style="background-image:url(img/h_5.jpg)"></i></div></div>
 </div></div>
 <div class="facts">
  <div><b data-t="f1_h"></b><p data-t="f1_p"></p></div>
@@ -266,7 +278,7 @@ form .chk input{width:18px;height:18px;margin-top:2px;flex:none}
 <section id="studio" class="studio"><div class="wrap">
  <div class="head reveal"><div class="kick" data-t="st_k"></div><h2 data-t="st_h"></h2><p data-t="st_p"></p></div>
  <div class="st">
-  <div class="reveal"><div class="shot"><img id="shot" src="img/s_it.jpg" alt="RotoClick Studio" loading="lazy"></div><p class="shotcap" data-t="st_cap"></p></div>
+  <div class="reveal"><div class="shot sl" id="sl"><div class="trk" id="trk"></div><button class="sa l" onclick="slGo(-1)" aria-label="prev">‹</button><button class="sa r" onclick="slGo(1)" aria-label="next">›</button></div><div class="sdots" id="sdots"></div><p class="shotcap" id="scap"></p></div>
   <div class="reveal">
    <ul><li data-t="st_l1"></li><li data-t="st_l2"></li><li data-t="st_l3"></li><li data-t="st_l4"></li><li data-t="st_l5"></li><li data-t="st_l6"></li></ul>
    <div class="cta"><a class="btn acc" href="https://rotoclick.studio" target="_blank" rel="noopener" data-t="st_open"></a><a class="btn line" href="https://amplatzlukas.com/rotoclick" target="_blank" rel="noopener" data-t="st_man"></a></div>
@@ -342,7 +354,7 @@ function setLang(l){
  lang=T[l]?l:'it'; document.documentElement.lang=lang; store.set('rc_lang',lang);
  document.querySelectorAll('[data-t]').forEach(el=>el.innerHTML=t(el.dataset.t));
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
- $('#shot').src='img/s_'+lang+'.jpg';
+ if(window.SLIDES)slTo(si);
  renderFilters(); renderGrid(); renderCart();
  if($('#modal').classList.contains('on')&&$('#mbox').dataset.code) openProd($('#mbox').dataset.code);
 }
@@ -439,6 +451,18 @@ async function submitOrder(e){
 }
 function copyOrder(b){const done=()=>{b.textContent='✓ '+t('copied')};if(navigator.clipboard)navigator.clipboard.writeText(lastOrder).then(done,()=>{});else{const r=document.createRange();r.selectNode($('#sum'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy');done()}}
 
+
+const SLIDES=[['st_1','img/st_1.jpg'],['st_2','img/st_2.jpg'],['st_3','img/st_3.jpg'],['st_4','img/st_4.jpg'],['st_5','img/st_5.jpg'],['st_6','img/st_6.jpg'],['st_7','img/st_7.jpg']];
+const SCAP={it:['Fase 1 — import delle scansioni','Ritaglio delle scansioni','Fase 2 — analisi occlusione con mappa colori','Fase 3 — arcate tra le piastre dell\u2019articolatore','Fase 4 — modelli 2U / 1L calcolati','Supporti di stampa e baseplate','Key Clinic — allineamento con l\u2019arco facciale'],
+de:['Phase 1 — Scans importieren','Scans zuschneiden','Phase 2 — Okklusionsanalyse mit Farbkarte','Phase 3 — Kiefer zwischen den Artikulatorplatten','Phase 4 — berechnete Modelle 2U / 1L','Druckstützen und Baseplate','Key Clinic — Ausrichtung mit dem Gesichtsbogen'],
+en:['Step 1 — importing the scans','Cropping the scans','Step 2 — occlusion analysis with colour map','Step 3 — arches between the articulator plates','Step 4 — calculated 2U / 1L models','Print supports and baseplate','Key Clinic — facebow alignment']};
+let si=0,stmr;
+function slInit(){$('#trk').innerHTML=SLIDES.map((s,i)=>`<img src="${s[1]}" alt="" ${i?'loading="lazy"':''}>`).join('');$('#sdots').innerHTML=SLIDES.map((s,i)=>`<button onclick="slTo(${i})" aria-label="${i+1}"></button>`).join('');slTo(0)}
+function slTo(i){si=(i+SLIDES.length)%SLIDES.length;$('#trk').style.transform=`translateX(-${si*100}%)`;document.querySelectorAll('#sdots button').forEach((b,j)=>b.classList.toggle('on',j===si));$('#scap').textContent='RotoClick Studio · '+(SCAP[lang]||SCAP.it)[si]+(lang!=='it'?(lang==='de'?' (Oberfläche auf Italienisch)':' (Italian interface)'):'');clearInterval(stmr);stmr=setInterval(()=>slTo(si+1),4500)}
+function slGo(d){slTo(si+d)}
+(()=>{let x0=null;const el=document.getElementById('sl');el.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});el.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)slGo(dx<0?1:-1);x0=null});el.addEventListener('mouseenter',()=>clearInterval(stmr));el.addEventListener('mouseleave',()=>slTo(si))})();
+slInit();
+(()=>{const L=[...document.querySelectorAll('#kbs i')];let k=0;setInterval(()=>{const a=L[k];k=(k+1)%L.length;const b=L[k];b.classList.toggle('alt',k%2===1);b.classList.add('on');setTimeout(()=>a.classList.remove('on','alt'),1600)},6000)})();
 /* youtube facade */
 document.querySelectorAll('.yt').forEach(y=>y.addEventListener('click',()=>{y.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`},{once:true}));
 /* reveal */
