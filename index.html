@@ -100,6 +100,7 @@ section{padding:110px 0}
 .sl:hover .sa{opacity:1}.sa.l{left:12px}.sa.r{right:12px}
 .sdots{display:flex;gap:6px;margin-top:14px}.sdots button{width:8px;height:8px;border-radius:99px;background:#3a3d44;transition:all .3s}.sdots button.on{width:24px;background:var(--acc)}
 .shotcap{font-size:13px;color:#7e828a;margin-top:12px}
+.pay{display:inline-block;background:rgba(31,94,255,.15);border:1px solid rgba(31,94,255,.5);color:#dfe6ff;border-radius:14px;padding:12px 16px;font-size:15px;margin-bottom:24px}.pay b{color:#fff}
 .st ul{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:30px}
 .st li{padding-left:28px;position:relative;color:#c9ccd2;font-size:15.5px}
 .st li b{color:#fff}
@@ -282,6 +283,7 @@ form .chk input{width:18px;height:18px;margin-top:2px;flex:none}
  <div class="st">
   <div class="reveal"><div class="shot sl" id="sl"><div class="trk" id="trk"></div><button class="sa l" onclick="slGo(-1)" aria-label="prev">‹</button><button class="sa r" onclick="slGo(1)" aria-label="next">›</button></div><div class="sdots" id="sdots"></div><p class="shotcap" id="scap"></p></div>
   <div class="reveal">
+   <p class="pay" data-t="st_pay"></p>
    <ul><li data-t="st_l1"></li><li data-t="st_l2"></li><li data-t="st_l3"></li><li data-t="st_l4"></li><li data-t="st_l5"></li><li data-t="st_l6"></li></ul>
    <div class="cta"><a class="btn acc" href="https://rotoclick.studio" target="_blank" rel="noopener" data-t="st_open"></a><a class="btn line" href="https://amplatzlukas.com/rotoclick" target="_blank" rel="noopener" data-t="st_man"></a></div>
   </div>
