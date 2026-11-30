@@ -22,7 +22,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 /* nav */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid rgba(0,0,0,.06)}
 .nav{display:flex;align-items:center;gap:28px;height:68px}
-.nav .logo img{height:30px;width:auto}
+.nav .logo{flex:none;display:block;line-height:0}.nav .logo img{height:30px;width:auto;max-width:none;object-fit:contain}
 .nav nav{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500}
 .nav nav a{text-decoration:none;color:#3a3c40}.nav nav a:hover{color:var(--ink)}
 .lang{display:flex;gap:2px;background:var(--soft);border-radius:99px;padding:3px}
@@ -222,7 +222,7 @@ form .chk input{width:18px;height:18px;margin-top:2px;flex:none}
  .mbox{grid-template-columns:1fr}
  section{padding:76px 0}
 }
-@media(max-width:560px){.wrap{padding:0 18px}.cartbtn .lbl{display:none}.lang button{padding:5px 8px}.chips{grid-template-columns:repeat(2,1fr)}form .fg{grid-template-columns:1fr}.minfo{padding:28px 22px}}
+@media(max-width:560px){.nav{gap:10px}.nav .logo img{height:24px}.lang,.cartbtn,.burger{flex:none}.wrap{padding:0 18px}.cartbtn .lbl{display:none}.lang button{padding:5px 8px}.chips{grid-template-columns:repeat(2,1fr)}form .fg{grid-template-columns:1fr}.minfo{padding:28px 22px}}
 </style>
 </head>
 <body>
