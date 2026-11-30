@@ -178,6 +178,8 @@ footer a{text-decoration:none}
 .empty{color:var(--mut);padding:40px 0;text-align:center}
 form .fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 form label{display:block;font-size:12.5px;font-weight:600;color:#45474c;margin:12px 0 5px}
+form .fh{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:22px 0 2px}
+form select{width:100%;border:1px solid #d6d7db;border-radius:12px;padding:11px 13px;font:inherit;font-size:15px;background:#fff}
 form input,form textarea{width:100%;border:1px solid #d6d7db;border-radius:12px;padding:11px 13px;font:inherit;font-size:15px;background:#fff}
 form input:focus,form textarea:focus{outline:2px solid var(--acc);border-color:transparent}
 form .chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut);margin-top:16px}
@@ -322,7 +324,7 @@ form .chk input{width:18px;height:18px;margin-top:2px;flex:none}
 
 <footer><div class="wrap">
  <div><img src="img/logo.png" alt="RotoClick"><p data-t="foot_p"></p></div>
- <div>Dentag Italia S.r.l.<br>Via L. Negrelli 4 · 39100 Bolzano (BZ) · Italia<br><a href="tel:+390471256233">+39 0471 256 233</a> · <a href="mailto:info@dentag-italia.com">info@dentag-italia.com</a> · <a href="https://www.dentag-italia.com" target="_blank" rel="noopener">www.dentag-italia.com</a></div>
+ <div><b style="color:var(--ink)"><span data-t="seller"></span>: Dentag Italia S.r.l.</b><br>Via L. Negrelli 4 · 39100 Bolzano (BZ) · Italia<br><a href="tel:+390471256233">+39 0471 256 233</a> · <a href="mailto:info@dentag-italia.com">info@dentag-italia.com</a> · <a href="https://www.dentag-italia.com" target="_blank" rel="noopener">www.dentag-italia.com</a><span id="fvat"></span></div>
 </div></footer>
 
 <div class="ov" id="ov" onclick="closeAll()"></div>
@@ -335,7 +337,10 @@ form .chk input{width:18px;height:18px;margin-top:2px;flex:none}
 <script>
 /* ===== Configurazione ===== */
 const ORDER_EMAIL='info@dentag-italia.com';
-const ORDER_ENDPOINT=''; // opzionale: URL (es. Apps Script / Formspree) che riceve l'ordine in POST JSON. Vuoto = invio via e-mail.
+const ORDER_ENDPOINT='https://script.google.com/macros/s/AKfycbxcED91dZSj14tbC0k4nKx0CbgVzMV74zaC0aF_qtTXIWiMHyeag6BSjSgmmECUOWJVZw/exec'; // URL /exec della web app Apps Script "RotoClick Store - Ordini"
+const COMPANY_VAT='';    // P.IVA Dentag Italia S.r.l. (mostrata nel footer)
+const COUNTRIES=['IT','DE','AT','CH','FR','ES','PT','NL','BE','LU','DK','SE','FI','NO','PL','CZ','SK','SI','HR','HU','RO','BG','GR','IE','EE','LV','LT','MT','CY','LI','SM','GB'];
+const cname=c=>{try{return new Intl.DisplayNames([lang],{type:'region'}).of(c)}catch(e){return c}};
 
 let lang='it', cat='all', cart={}, view='cart';
 const $=s=>document.querySelector(s);
@@ -355,6 +360,7 @@ function setLang(l){
  document.querySelectorAll('[data-t]').forEach(el=>el.innerHTML=t(el.dataset.t));
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
  if(window.SLIDES)slTo(si);
+ $('#fvat').innerHTML=COMPANY_VAT?`<br>${t('foot_vat')} ${COMPANY_VAT}`:'';
  renderFilters(); renderGrid(); renderCart();
  if($('#modal').classList.contains('on')&&$('#mbox').dataset.code) openProd($('#mbox').dataset.code);
 }
@@ -407,49 +413,60 @@ function renderCart(){
   <div class="db">${items.length?items.map(([c,n])=>{const p=P[c];return `<div class="ci">${imgOf(p)}<div><b>${esc(p.name[lang])}</b><small>${c} · ${packTxt(p)} · ${eur(p.price)}</small><br><div class="step"><button onclick="setQty('${c}',${n-1})">−</button><span>${n}</span><button onclick="setQty('${c}',${n+1})">+</button></div></div><div style="text-align:right"><b>${eur(p.price*n)}</b><button class="rm" onclick="setQty('${c}',0)">${t('remove')}</button></div></div>`}).join(''):`<p class="empty">${t('cart_empty')}</p>`}</div>
   ${items.length?`<div class="df"><div class="tot"><span>${t('subtotal')}</span><span>${eur(total())}</span></div><p class="tnote">${t('shop_prices')}</p><button class="btn dark full" onclick="view='form';renderCart()">${t('to_checkout')} →</button></div>`:''}`;
  } else if(view==='form'){
-  const f=(k,req,type='text',full)=>`<div style="${full?'grid-column:1/-1':''}"><label>${t('f_'+k)}${req?' *':''}</label><input name="${k}" type="${type}" ${req?'required':''} value="${esc(form[k]||'')}" autocomplete="${({company:'organization',name:'name',email:'email',phone:'tel',address:'street-address',zip:'postal-code',city:'address-level2',country:'country-name'})[k]||'off'}"></div>`;
+  const ac={company:'organization',name:'name',email:'email',phone:'tel',address:'street-address',zip:'postal-code',city:'address-level2'};
+  const f=(k,req,type='text',full)=>`<div style="${full?'grid-column:1/-1':''}"><label>${t('f_'+k)}${req?' *':''}</label><input name="${k}" type="${type}" ${req?'required':''} value="${esc(form[k]||'')}" autocomplete="${ac[k]||'off'}"></div>`;
+  const opts=COUNTRIES.map(c=>[c,cname(c)]).sort((a,b)=>a[1].localeCompare(b[1],lang)); const top=['IT','DE','AT','CH'];
+  const sel=`<div style="grid-column:1/-1"><label>${t('f_country')} *</label><select name="cc" required onchange="form.cc=this.value;store.set('rc_form',form);document.getElementById('sdiw').style.display=this.value==='IT'?'':'none'"><option value="">${t('f_choose')}</option>${top.map(c=>`<option value="${c}" ${form.cc===c?'selected':''}>${cname(c)}</option>`).join('')}<option disabled>──────────</option>${opts.filter(o=>!top.includes(o[0])).map(o=>`<option value="${o[0]}" ${form.cc===o[0]?'selected':''}>${o[1]}</option>`).join('')}<option value="XX" ${form.cc==='XX'?'selected':''}>${t('f_other')}</option></select></div>`;
   d.innerHTML=`<div class="dh"><button class="x" onclick="view='cart';renderCart()" aria-label="${t('back')}">←</button><h3>${t('checkout_h')}</h3><button class="x" onclick="closeAll()">×</button></div>
   <div class="db"><p style="color:var(--mut);font-size:14px;margin-top:10px">${t('checkout_p')}</p>
-  <form id="of" onsubmit="return submitOrder(event)"><div class="fg">${f('company',1,'text',1)}${f('name',1)}${f('email',1,'email')}${f('phone',0,'tel')}${f('vat',0)}${f('address',1,'text',1)}${f('zip',1)}${f('city',1)}${f('country',1,'text',1)}</div>
+  <form id="of" onsubmit="return submitOrder(event)">
+  <h4 class="fh">${t('f_billing')}</h4>
+  <div class="fg">${f('company',1,'text',1)}${f('vat',1)}${f('taxcode',0)}${f('address',1,'text',1)}${f('zip',1)}${f('city',1)}${f('province',0)}${sel}<div id="sdiw" style="grid-column:1/-1;${form.cc==='IT'?'':'display:none'}">${f('sdi',0).replace('<div style="">','').replace(/<\/div>$/,'')}</div></div>
+  <h4 class="fh">${t('f_contact')}</h4>
+  <div class="fg">${f('name',1,'text',1)}${f('email',1,'email')}${f('phone',0,'tel')}</div>
+  <label>${t('f_ship')}</label><textarea name="ship" rows="2">${esc(form.ship||'')}</textarea>
   <label>${t('f_notes')}</label><textarea name="notes" rows="3">${esc(form.notes||'')}</textarea>
+  <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
   <label class="chk"><input type="checkbox" name="privacy" required><span>${t('f_privacy')}</span></label><div class="err" id="err"></div>
-  <div class="tot" style="margin-top:8px"><span>${t('subtotal')}</span><span>${eur(total())}</span></div>
-  <button class="btn dark full" type="submit">${t('send')}</button></form></div>`;
-  d.querySelectorAll('#of input,#of textarea').forEach(i=>i.addEventListener('input',()=>{if(i.name!=='privacy'){form[i.name]=i.value;store.set('rc_form',form)}}));
+  <div class="tot" style="margin-top:8px"><span>${t('subtotal')}</span><span>${eur(total())}</span></div><p class="tnote">${t('shop_prices')}</p>
+  <button class="btn dark full" type="submit" id="sendb">${t('send')}</button></form></div>`;
+  d.querySelectorAll('#of input,#of textarea').forEach(i=>i.addEventListener('input',()=>{if(!['privacy','website'].includes(i.name)){form[i.name]=i.value;store.set('rc_form',form)}}));
  } else {
   d.innerHTML=`<div class="dh"><h3>${t('done_h')}</h3><button class="x" onclick="closeAll()">×</button></div>
-  <div class="db"><p style="margin-top:14px">${view==='sent'?t('done_ok'):`${t('done_mail')} <a href="mailto:${ORDER_EMAIL}"><b>${ORDER_EMAIL}</b></a>.`}</p>
+  <div class="db"><div style="font-size:44px;margin:18px 0 6px">✓</div><p>${t('done_ok')}</p>
+  <p style="margin-top:14px;color:var(--mut);font-size:14px">${t('ord_no')}: <b style="color:var(--ink)">${esc(lastNo)}</b></p>
   <div class="summary" id="sum">${esc(lastOrder)}</div>
-  <div style="display:flex;gap:10px"><button class="btn line" onclick="copyOrder(this)">${t('copy')}</button><button class="btn dark" onclick="closeAll()">${t('close')}</button></div></div>`;
+  <button class="btn dark" onclick="view='cart';closeAll();location.hash='#shop'">${t('new_order')}</button></div>`;
  }
 }
+let lastNo='';
 function orderText(no){
- const L=[]; L.push(t('mail_hello'),'');
- Object.entries(cart).forEach(([c,n])=>{const p=P[c];L.push(`${n} × ${c} — ${p.name[lang]} (${packTxt(p)}) — ${eur(p.price)} = ${eur(p.price*n)}`)});
- L.push('',`${t('mail_total')}: ${eur(total())}`,'');
- const k=['company','name','email','phone','vat','address','zip','city','country','notes'];
- k.forEach(x=>{if(form[x])L.push(`${t('f_'+x)}: ${form[x]}`)});
- L.push('',`${t('order')}: ${no}`,'',t('mail_bye'),form.name||'');
+ const L=[];
+ Object.entries(cart).forEach(([c,n])=>{const p=P[c];L.push(`${n} × ${c} — ${p.name[lang]} (${packTxt(p)}) — ${eur(p.price*n)}`)});
+ L.push('',`${t('subtotal')}: ${eur(total())}`);
  return L.join('\n');
 }
 async function submitOrder(e){
- e.preventDefault(); const fd=new FormData(e.target);
- for(const [k,v] of fd.entries()) if(k!=='privacy') form[k]=String(v).trim();
+ e.preventDefault(); const fm=e.target, fd=new FormData(fm);
+ for(const [k,v] of fd.entries()) if(!['privacy','website'].includes(k)) form[k]=String(v).trim();
  store.set('rc_form',form);
- if(!e.target.checkValidity()){ $('#err').textContent=t('required'); return false }
+ if(!fm.checkValidity()){ $('#err').textContent=t('required'); fm.reportValidity(); return false }
+ $('#err').textContent=''; const b=$('#sendb'); b.disabled=true; b.textContent=t('sending');
  const d=new Date(), no='RC-'+d.toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
- lastOrder=orderText(no);
- const subj=`${t('mail_subject')} ${no} — ${form.company}`;
- if(ORDER_ENDPOINT){
-  try{
-   const r=await fetch(ORDER_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({order:no,lang,subject:subj,text:lastOrder,customer:form,items:Object.entries(cart).map(([c,n])=>({code:c,qty:n,price:P[c].price})),total:total()})});
-   if(r.ok){view='sent';cart={};save();renderCart();return false}
-  }catch(err){}
+ const customer={...form, country: form.cc==='XX'?(t('f_other')):(cname(form.cc)+' ('+form.cc+')')}; delete customer.cc;
+ if(form.cc!=='IT') delete customer.sdi;
+ const payload={order:no,lang,website:fd.get('website')||'',customer,items:Object.entries(cart).map(([c,n])=>({code:c,qty:n}))};
+ try{
+  if(!ORDER_ENDPOINT) throw new Error('no endpoint');
+  const r=await fetch(ORDER_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+  const j=await r.json(); if(!j.ok) throw new Error(j.error||'error');
+  lastNo=j.order||no; lastOrder=orderText(lastNo); cart={}; save(); view='done'; renderCart();
+ }catch(err){
+  b.disabled=false; b.textContent=t('send');
+  $('#err').innerHTML=`${t('send_err')} <a href="mailto:${ORDER_EMAIL}">${ORDER_EMAIL}</a>.`;
  }
- location.href=`mailto:${ORDER_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(lastOrder)}`;
- view='mail'; renderCart(); return false;
+ return false;
 }
-function copyOrder(b){const done=()=>{b.textContent='✓ '+t('copied')};if(navigator.clipboard)navigator.clipboard.writeText(lastOrder).then(done,()=>{});else{const r=document.createRange();r.selectNode($('#sum'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy');done()}}
 
 
 const SLIDES=[['st_1','img/st_1.jpg'],['st_2','img/st_2.jpg'],['st_3','img/st_3.jpg'],['st_4','img/st_4.jpg'],['st_5','img/st_5.jpg'],['st_6','img/st_6.jpg'],['st_7','img/st_7.jpg']];
