@@ -8,9 +8,9 @@
 <link rel="icon" href="img/favicon.png">
 <meta property="og:title" content="RotoClick® Model System">
 <meta property="og:image" content="https://rotoclick.store/img/h_1.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-500.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-600.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-700.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-800.woff2) format('woff2')}
 :root{--ink:#0c0d0f;--mut:#676a70;--line:#e3e4e7;--bg:#ffffff;--soft:#f3f3f5;--stage:#cfd0d3;--acc:#1f5eff;--r:22px;--max:1240px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -340,7 +340,7 @@ form .chk input{width:18px;height:18px;margin-top:2px;flex:none}
 /* ===== Configurazione ===== */
 const ORDER_EMAIL='info@dentag-italia.com';
 const ORDER_ENDPOINT='https://script.google.com/macros/s/AKfycbxcED91dZSj14tbC0k4nKx0CbgVzMV74zaC0aF_qtTXIWiMHyeag6BSjSgmmECUOWJVZw/exec'; // URL /exec della web app Apps Script "RotoClick Store - Ordini"
-const COMPANY_VAT='';    // P.IVA Dentag Italia S.r.l. (mostrata nel footer)
+const COMPANY_VAT='IT03228210211';    // P.IVA Dentag Italia S.r.l. (mostrata nel footer)
 const COUNTRIES=['IT','DE','AT','CH','FR','ES','PT','NL','BE','LU','DK','SE','FI','NO','PL','CZ','SK','SI','HR','HU','RO','BG','GR','IE','EE','LV','LT','MT','CY','LI','SM','GB'];
 const cname=c=>{try{return new Intl.DisplayNames([lang],{type:'region'}).of(c)}catch(e){return c}};
 
@@ -362,7 +362,7 @@ function setLang(l){
  document.querySelectorAll('[data-t]').forEach(el=>el.innerHTML=t(el.dataset.t));
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
  if(window.SLIDES)slTo(si);
- $('#fvat').innerHTML=COMPANY_VAT?`<br>${t('foot_vat')} ${COMPANY_VAT}`:'';
+ $('#fvat').innerHTML=`<br>${t('foot_vat')} ${COMPANY_VAT} · R.E.A. BZ-242683 · Cap. Soc. € 10.000,00 i.v.<br><a href="legal.html?lang=${lang}#privacy">${t('l_priv')}</a> · <a href="legal.html?lang=${lang}#cookie">Cookie</a> · <a href="legal.html?lang=${lang}#condizioni">${t('l_terms')}</a>`;
  renderFilters(); renderGrid(); renderCart();
  if($('#modal').classList.contains('on')&&$('#mbox').dataset.code) openProd($('#mbox').dataset.code);
 }
@@ -429,7 +429,7 @@ function renderCart(){
   <label>${t('f_ship')}</label><textarea name="ship" rows="2">${esc(form.ship||'')}</textarea>
   <label>${t('f_notes')}</label><textarea name="notes" rows="3">${esc(form.notes||'')}</textarea>
   <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-  <label class="chk"><input type="checkbox" name="privacy" required><span>${t('f_privacy')}</span></label><div class="err" id="err"></div>
+  <label class="chk"><input type="checkbox" name="privacy" required><span>${t('f_privacy').replace('{P}',`<a href="legal.html?lang=${lang}#privacy" target="_blank">${t('l_priv')}</a>`).replace('{T}',`<a href="legal.html?lang=${lang}#condizioni" target="_blank">${t('l_terms')}</a>`)}</span></label><div class="err" id="err"></div>
   <div class="tot" style="margin-top:8px"><span>${t('subtotal')}</span><span>${eur(total())}</span></div><p class="tnote">${t('shop_prices')}</p>
   <button class="btn dark full" type="submit" id="sendb">${t('send')}</button></form></div>`;
   d.querySelectorAll('#of input,#of textarea').forEach(i=>i.addEventListener('input',()=>{if(!['privacy','website'].includes(i.name)){form[i.name]=i.value;store.set('rc_form',form)}}));
