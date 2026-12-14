@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RotoClick Store — Privacy, cookie e condizioni di vendita</title>
+<meta name="description" content="RotoClick Store (Dentag Italia S.r.l.): informativa privacy, cookie e condizioni di vendita · Datenschutz, Cookies und Verkaufsbedingungen · privacy, cookies and terms of sale.">
+<link rel="canonical" href="https://rotoclick.store/legal.html">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/favicon.png">
 <style>
@@ -246,7 +248,7 @@ Tel. +39 0471 256 233 · <a href="mailto:info@dentag-italia.com">info@dentag-ita
 </main>
 <footer>© 2026 Dentag Italia S.r.l. · RotoClick®</footer>
 <script>
-function L(l){try{localStorage.setItem('rc_lang',JSON.stringify(l))}catch(e){}document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.s===l))}
+function L(l){try{localStorage.setItem('rc_lang',JSON.stringify(l))}catch(e){}document.documentElement.lang=l;document.querySelectorAll('a[href="./"],a[data-home]').forEach(a=>{a.dataset.home=1;a.href={it:'/',de:'/de/',en:'/en/'}[l]||'/'});document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.s===l))}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>L(b.dataset.s));
 let l=new URLSearchParams(location.search).get('lang');
 if(!l){try{l=JSON.parse(localStorage.getItem('rc_lang'))}catch(e){}}

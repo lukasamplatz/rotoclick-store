@@ -1,0 +1,43 @@
+# RotoClick® Model System
+
+> The plate system by Dentag Italia for mounting dental models in the articulator — plaster or 3D-printed, from CAD or directly in the browser with RotoClick Studio. RotoClick® is a system of Dentag Italia S.r.l. (Bolzano, Italy).
+
+## Pages
+- [RotoClick shop — Italiano](https://rotoclick.store/): system overview, products and prices (it)
+- [RotoClick shop — Deutsch](https://rotoclick.store/de/): same content in German
+- [RotoClick shop — English](https://rotoclick.store/en/): same content in English
+- [RotoClick Studio](https://rotoclick.studio): browser software that creates RotoClick models
+- [RotoClick manual](https://amplatzlukas.com/rotoclick): instructions for use
+- [Legal, privacy and terms of sale](https://rotoclick.store/legal.html)
+
+## System
+- Three components, one rotational closure. The model sits on the base plate, the counter-plate stays fixed in the articulator. The rotational closure joins them and holds them firmly.
+- Base plate: For plaster models. Compatible with the pin system you already use. White POM.
+- 3D base plate: For printed models: the model attaches with the retentions added in CAD and dies and analogs stay accessible. Reusable.
+- Counter-plate: Fixed to the articulator, it stays there. With the stackable Splitex you save time, weight and plaster expansion.
+- Rotational closure: Complete fixation even in the Z axis. No magnets, no metal plates.
+- Configurations: Combining upper and lower plates (U = upper, L = lower) gives the space available between the arches. XL is for complex implant cases. Space between the arches: 1U1L 46 mm, 1U2L 36 mm, 2U1L 36 mm, 2U2L 26 mm, XL 60 mm.
+- Articulators: The counter-plates are fixed to the articulator — with two-component adhesive in the ARTEX, with plaster in the others. With the RotoClick CALIBRATOR the system adapts to the lab’s articulator, resin and printer. Shown on the site: ARTEX, KaVo PROTAR 7, Ivoclar Stratos, SAM SE, LaboMate.
+
+## Digital workflow
+- Key Lab: Transfers CAD models into the physical articulator, preserving the maxilla position defined in the virtual articulator. Standard models, with removable dies, with implant analogs, with drain holes. Calibrated once with the RotoClick CALIBRATOR to the lab’s resin and printer: the result is reproducible.
+- Key Clinic: Digitizes the Artex facebow registration with the intraoral scanner and sends the maxilla position to the lab — without shipping the transfer stand. Small, Standard and Big markers. Alignment in exocad (ARTIREGISTER) or in RotoClick Studio.
+- RotoClick Studio: No CAD software: load the scans, check the occlusion, position the arches between the plates and download models ready to print. No upfront fee: RotoClick Studio is a pay-per-use system, available to RotoClick customers.
+
+## Products and prices
+Prices in EUR. 2026 list prices, excl. VAT. Your country’s VAT and shipping are stated in the order confirmation.
+
+- RO-0650 — RotoClick Key Lab Kit STANDARD: 2 Key Lab pairs, 4 Splitex, 10 3D base plates. Pack: 1 pcs. Price: EUR 385.00 (excl. VAT).
+- RO-0630 — RotoClick Key Lab Kit MONO: 1 Key Lab pair, 2 Splitex, 5 3D base plates. Pack: 1 pcs. Price: EUR 199.00 (excl. VAT).
+- RO-0750 — RotoClick Key Clinic Kit: Digital Artex facebow, with intraoral scanner. Pack: 1 pcs. Price: EUR 790.00 (excl. VAT).
+- RO-0200 — RotoClick 3D base plate: For 3D-printed models. Pack: 100 pcs. Price: EUR 176.00 (excl. VAT).
+- RO-0300 — RotoClick counter-plate: Fixed to the articulator — black. Pack: 50 pcs. Price: EUR 190.00 (excl. VAT).
+- RO-0400 — RotoClick Splitex counter-plate, stackable: Less time, weight and plaster expansion — grey. Pack: 75 pcs. Price: EUR 187.00 (excl. VAT).
+- RO-0100 — RotoClick base plate: For plaster models — name plates included. Pack: 100 pcs. Price: EUR 99.00 (excl. VAT).
+- RO-0600 — RotoClick Key Lab pair – for additional articulators: For customers with a Key Lab Kit. Pack: 1 pcs. Price: EUR 125.00 (excl. VAT).
+- RO-0610 — RotoClick Key Lab pair XL – with more space (60 mm): For implant cases in both arches. Pack: 1 pcs. Price: EUR 125.00 (excl. VAT).
+- RO-0450 — RotoClick stainless steel retention discs: For the Splitex counter-plate RO-0400. Pack: 100 pcs. Price: EUR 64.00 (excl. VAT).
+- RO-0500 — RotoClick standard name plates “ROTOCLICK”: Customisable and printable from RotoClick Studio. Pack: 100 pcs. Price: EUR 33.00 (excl. VAT).
+
+## Seller
+Dentag Italia S.r.l., Via L. Negrelli 4, 39100 Bolzano (BZ), Italy · +39 0471 256 233 · info@dentag-italia.com · https://www.dentag-italia.com · VAT IT03228210211
