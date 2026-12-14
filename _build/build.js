@@ -55,7 +55,8 @@ function page(l){
 <meta name="description" content="${esc(S.desc)}">
 <link rel="canonical" href="${SITE+URL[l]}">
 ${alt}
-<link rel="icon" href="/img/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RotoClick® Model System">
 <meta property="og:title" content="${esc(S.title)}">
